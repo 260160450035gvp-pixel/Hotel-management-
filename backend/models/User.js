@@ -1,0 +1,34 @@
+const mongoose = require('mongoose');
+const bcrypt = require('bcryptjs');
+
+const userSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true, trim: true, minlength: 2, maxlength: 60 },
+    email: { type: String, required: true, unique: true, lowercase: true, trim: true },
+    phone: { type: String, required: true, trim: true },
+    password: { type: String, required: true, select: false }, // never returned by default
+    role: { type: String, enum: ['user', 'admin'], default: 'user' },
+    isActive: { type: Boolean, default: true },
+  },
+  { timestamps: true } // adds createdAt and updatedAt
+);
+
+// Hash the password before saving, only when it has changed.
+userSchema.pre('save', async function hashPassword() {
+  if (!this.isModified('password')) return;
+  this.password = await bcrypt.hash(this.password, 10);
+});
+
+userSchema.methods.matchPassword = function matchPassword(plain) {
+  return bcrypt.compare(plain, this.password);
+};
+
+// Remove the password hash from every JSON response.
+userSchema.set('toJSON', {
+  transform: (doc, ret) => {
+    delete ret.password;
+    return ret;
+  },
+});
+
+module.exports = mongoose.model('User', userSchema);

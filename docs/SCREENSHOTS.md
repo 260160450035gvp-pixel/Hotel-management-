@@ -1,0 +1,15 @@
+# Screenshot Checklist
+- [ ] VS Code with the folder structure
+- [ ] Both terminals running (backend shows "MongoDB connected")
+- [ ] Home (desktop and mobile width)
+- [ ] About, Contact (with validation errors and success message)
+- [ ] Register (validation, duplicate email) and Login (invalid password)
+- [ ] Rooms with filters, Room details, Facilities
+- [ ] Booking page with price breakdown, overlap error message
+- [ ] My Bookings, booking details, cancel confirmation
+- [ ] Profile
+- [ ] Admin login, Dashboard
+- [ ] Admin Users, Rooms (add form), Bookings, Facilities, Messages
+- [ ] MongoDB Compass: all five collections (users showing hashed passwords)
+- [ ] Postman: GET, POST, PUT, DELETE, an invalid ID, and the runner summary
+- [ ] `git log --oneline --graph` and the GitHub repository page
